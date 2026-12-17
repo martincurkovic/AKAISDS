@@ -8,7 +8,7 @@
 [![Platforms: macOS, Windows, Linux](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](#download--installation)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
-A simple way to send and receive audio samples to an Akai S900/S1000/S2000/S3000 series sampler over MIDI using the sample dump standard (MIDI SDS), plus an editor for its programs, keygroups, multis and samples. Also supports generic MIDI SDS transmission for non-Akai samplers.
+A simple way to send and receive audio samples to an Akai S900/S1000/S2000/S3000 series sampler over MIDI using the sample dump standard (MIDI SDS), plus an editor for its programs, keygroups, multis and samples. Also supports generic MIDI SDS transmission for non-Akai samplers, and optional SCSI transfers for the S2000/S3000 (via a Raspberry Pi with a PiSCSI board running [s2k-send](https://github.com/neufena/s2k-send)).
 
 **Need help? Read the [Quick Start Guide](src/ui/help/quickstart.md).**
 
@@ -17,6 +17,7 @@ A simple way to send and receive audio samples to an Akai S900/S1000/S2000/S3000
 ## Features
 
 - Akai-native sample browsing & management (list, rename, delete) as well as universal generic SDS support for non-Akai hardware
+- Optional SCSI sample transfers for the Akai S2000/S3000: with a Raspberry Pi and a PiSCSI board running [s2k-send](https://github.com/neufena/s2k-send), minutes of MIDI become seconds
 - Program, Keygroup, Multi and Sample editor for Akai S900/S1000/S2000/S3000 series samplers
 - Sample editing features: trim, reverse, fade, normalise, filter, time stretch / pitch shift and reverb
 - Edit in External App: open a sample in your audio editor of choice

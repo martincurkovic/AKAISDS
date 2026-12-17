@@ -95,6 +95,14 @@ Note that **bit depth** is a two-tier step, not a smooth scale. An 8-bit sample 
 
 These are theoretical best-case figures based on MIDI's fixed wire speed of 31,250 baud. Real world transfers may be slower, depending on how quickly your specific sampler responds to each data packet.
 
+### Faster Transfers over SCSI (S2000/S3000)
+
+If that table has you checking your watch, there is now a SCSI alternative for the Akai S2000/S3000: [s2k-send](https://github.com/neufena/s2k-send), a small server for a Raspberry Pi with a PiSCSI board connected to the sampler's SCSI port. While it's enabled, sample audio travels over SCSI at a few hundred KB/s and the server reads every sent sample back and verifies it - the ~3.7 minutes above become seconds.
+
+Turn it on in **Settings > Sample Transfers over SCSI** (S2000/S3000 only): tick the box, enter the server's address (for example `piscsi.local`; the port defaults to 8420) and press **Test**. Requires s2k-send 1.0.0 or later. Only sample audio goes over SCSI - lists, headers, programs and renames still travel over MIDI, so the MIDI setup above stays exactly as it is. The server has no password, so keep it on your home network.
+
+The Dashboard queue, the Program Editor's Send to Sampler, Duplicate, the Slice Editor's export and Load Akai File all use it automatically while it's on, receiving works too (the **Save received as** choice applies as usual, and an Akai sample file keeps the sampler's own header), and the status bar says "over SCSI" while a transfer runs. One rule from the server: a send that has already started can't be cancelled - it finishes on its own.
+
 ---
 
 ## Program & Keygroup Editor

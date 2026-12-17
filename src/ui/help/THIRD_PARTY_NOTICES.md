@@ -90,3 +90,10 @@ The "Macintosh System 6" theme (Settings > Appearance) draws its text in **ChiKa
 bitmap font, released under the Creative Commons Attribution licence (CC BY). It was obtained from [system.css](https://github.com/sakofchit/system.css) as a
 `.woff` and converted to `.ttf`; the file is `src/ui/fonts/ChiKareGo2.ttf`. The theme is a homage and is not affiliated with Apple:
 Chicago itself is Apple's and is not shipped.
+
+## s2k-send
+
+The optional SCSI sample transfers (Settings > Sample Transfers over SCSI, Akai S2000/S3000) talk to an
+[s2k-send](https://github.com/neufena/s2k-send) server by neufena (MIT licence): a Raspberry Pi with a PiSCSI board that sends and
+receives sample audio over the sampler's SCSI port. AKAISDS's client (`src/core/s2k_client.py`) and transfer engine
+(`src/controller/s2k_transfers.py`) were written from s2k-send's published API documentation; no s2k-send code is included in AKAISDS.
