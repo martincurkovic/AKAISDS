@@ -1374,6 +1374,30 @@ def test_receiving_hands_the_chosen_format_to_the_controller(dashboard, tmp_path
     assert seen == [[(0, str(tmp_path / "KICK (2).wav")), (1, str(tmp_path / "SNARE.wav"))]]
 
 
+def test_a_refused_receive_does_not_disable_the_transfer_buttons(dashboard, tmp_path, monkeypatch):
+    # the s2k engine's receive_samples returns False when it refuses (a transfer already
+    # running, or its cancelled worker still finishing an HTTP call) and never emits
+    # receive_finished - the only thing that re-enables the buttons - so a refused receive
+    # must leave them alone. A started one (the MIDI path returns None) still disables them.
+    from PySide6.QtWidgets import QCheckBox, QFileDialog
+
+    dashboard.sampler_controller.set_device_type("akai_s2000_s3000")
+    dashboard.on_sample_slots_updated([(0, "KICK")])
+    dashboard.list_hardware.itemWidget(dashboard.list_hardware.item(0)).findChild(QCheckBox).setChecked(True)
+    monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: str(tmp_path))
+    dashboard.btn_send.setEnabled(True)
+    dashboard.btn_receive.setEnabled(True)
+    dashboard.btn_cancel.setEnabled(False)
+    monkeypatch.setattr(dashboard.sampler_controller, "receive_samples", lambda requests: False)
+    dashboard.receive_selected_samples()
+    assert dashboard.btn_send.isEnabled() and dashboard.btn_receive.isEnabled()
+    assert not dashboard.btn_cancel.isEnabled()
+    monkeypatch.setattr(dashboard.sampler_controller, "receive_samples", lambda requests: None)
+    dashboard.receive_selected_samples()
+    assert not dashboard.btn_send.isEnabled() and not dashboard.btn_receive.isEnabled()
+    assert dashboard.btn_cancel.isEnabled()
+
+
 def test_the_receive_format_names_the_s1_extension_for_an_s1000(dashboard):
     s3 = dashboard.receive_format_combo.findData("s3")
     dashboard.sampler_controller.set_device_type("akai_s2000_s3000")

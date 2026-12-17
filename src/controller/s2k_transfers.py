@@ -1,8 +1,9 @@
 """Sending and receiving Akai S2000/S3000 samples through an s2k-send server (SCSI from a Raspberry Pi + PiSCSI) instead of MIDI.
 
-NOT TRIED AGAINST A REAL SERVER YET. Only sample audio goes this way: the sample list, headers, programs and everything else stay on
-MIDI. Switched on in Settings (`config.json` `s2k_enabled` / `s2k_server_url`); `AKAISDS_S2K_SERVER` (a URL, `1` for
-`DEFAULT_SERVER_URL`, or `off`) overrides that for development.
+Run on a real S2000 (neufena's own unit, 2026-11-20) against s2k-send 0.9.0.dev0 - results and open items in `tests/s2k_test_plan.md`;
+this code targets s2k-send 1.0.0 or later, whose SPTYPE change is still unchecked on hardware. Only sample audio goes this way: the
+sample list, headers, programs and everything else stay on MIDI. Switched on in Settings (`config.json` `s2k_enabled` / `s2k_server_url`);
+`AKAISDS_S2K_SERVER` (a URL, `1` for `DEFAULT_SERVER_URL`, or `off`) overrides that for development.
 
 Built lazily by `SamplerController` (like the S950/Yamaha engines) and reports through the controller's own signals, so the Dashboard and
 the Program Editor need no changes. The HTTP calls block, so each operation runs on a plain worker thread that only puts events on a
@@ -158,7 +159,7 @@ class S2kTransfers:
 
     def _refuse_if_busy(self):
         # True (with a status line) if a new operation can't start: one is running, a MIDI transfer is, or a cancelled request is still
-        # waiting for the server (an HTTP call can't be interrupted; starting another now would only get "bus busy")
+        # waiting for the server (an HTTP call can't be interrupted; starting another now would only get "busy")
         if self.busy or self._c.is_sds_transfer_busy():
             self._c.status_changed.emit("A transfer is already in progress - please wait for it to finish")
             return True

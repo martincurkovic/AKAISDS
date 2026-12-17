@@ -1390,7 +1390,13 @@ class TransferDashboard(QWidget):
             requests.append((sample_number, save_path))
 
         self.sampler_controller.receive_format = receive_format
-        self.sampler_controller.receive_samples(requests)
+        # `is False`, not truthiness: the MIDI path returns None once it has started, but the
+        # s2k engine returns False when it REFUSES (a transfer already running, or its cancelled
+        # worker still finishing an HTTP call). A refused call never emits receive_finished -
+        # the only thing that re-enables the buttons below - so it must leave them alone, the
+        # receive-side twin of the send path's `started` check
+        if self.sampler_controller.receive_samples(requests) is False:
+            return
 
         # a receive is now running - disable Send/Receive so the user cant double click them
         # also enable cancel
