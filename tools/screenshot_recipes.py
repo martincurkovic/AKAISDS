@@ -399,6 +399,34 @@ def settings_troubleshooting(ctx):
     return _settings_dialog(ctx, 1)
 
 
+@shot("scsi-settings", "The Sample Transfers over SCSI card in the Settings dialog, switched on for an S2000/S3000")
+def scsi_settings(ctx):
+    from PySide6.QtWidgets import QLabel, QTabWidget
+
+    from core import sampler_models
+
+    dialog = _settings_dialog(ctx, 0)
+    dialog.combo_device_type.setCurrentIndex(dialog.combo_device_type.findData(sampler_models.AKAI_S2000_S3000))
+    dialog.check_s2k.setChecked(True)
+    ctx.pump(settle=0.2)
+    tabs = dialog.findChild(QTabWidget)
+    # the same grow-the-dialog step _settings_dialog runs, again: the now-enabled status label is the longer of its two texts
+    scroll = tabs.currentWidget()
+    missing = scroll.widget().sizeHint().height() - scroll.viewport().height()
+    if missing > 0:
+        dialog.resize(dialog.width(), dialog.height() + missing + 2)
+        ctx.pump(settle=0.3)
+    # just the card, the way file-queue crops its region: find the card's title label, then the card it sits in
+    page = scroll.widget()
+    card = next(w for w in dialog.findChildren(QLabel) if w.text() == "Sample Transfers over SCSI")
+    while card.parentWidget() is not None and card.parentWidget() is not page:
+        card = card.parentWidget()
+    whole = dialog.grab()
+    scale = whole.devicePixelRatio()
+    rect = QRect(card.mapTo(dialog, QPoint(0, 0)), card.size())
+    return whole.copy(QRect(int(rect.x() * scale), int(rect.y() * scale), int(rect.width() * scale), int(rect.height() * scale)))
+
+
 @shot("midi-interface-test-results", "The Loopback Test Results window for a clean run")
 def midi_interface_test_results(ctx):
     from ui.loopback_results_dialog import LoopbackResultsDialog

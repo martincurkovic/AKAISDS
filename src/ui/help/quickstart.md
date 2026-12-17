@@ -101,6 +101,8 @@ If that table has you checking your watch, there is now a SCSI alternative for t
 
 Turn it on in **Settings > Sample Transfers over SCSI** (S2000/S3000 only): tick the box, enter the server's address (for example `piscsi.local`; the port defaults to 8420) and press **Test**. Requires s2k-send 1.0.0 or later. Only sample audio goes over SCSI - lists, headers, programs and renames still travel over MIDI, so the MIDI setup above stays exactly as it is. The server has no password, so keep it on your home network.
 
+![Sample Transfers over SCSI](screenshots/scsi-settings.png "The Sample Transfers over SCSI card in the Settings dialog")
+
 The Dashboard queue, the Program Editor's Send to Sampler, Duplicate, the Slice Editor's export and Load Akai File all use it automatically while it's on, receiving works too (the **Save received as** choice applies as usual, and an Akai sample file keeps the sampler's own header), and the status bar says "over SCSI" while a transfer runs. One rule from the server: a send that has already started can't be cancelled - it finishes on its own.
 
 ---
